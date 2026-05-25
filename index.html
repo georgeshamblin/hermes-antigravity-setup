@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hermes Setup with Google Antigravity</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-bg: #0d1117;
+            --color-bg-secondary: #161b22;
+            --color-text: #c9d1d9;
+            --color-text-secondary: #8b949e;
+            --color-border: #30363d;
+            --color-accent: #58a6ff;
+            --color-accent-hover: #79c0ff;
+            --color-primary: #4285f4;
+            --color-primary-accent: #fbbc04;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            --spacing: 16px;
+        }
+
+        html[data-theme="light"] {
+            --color-bg: #ffffff;
+            --color-bg-secondary: #f6f8fa;
+            --color-text: #24292f;
+            --color-text-secondary: #57606a;
+            --color-border: #d0d7de;
+            --color-accent: #0969da;
+            --color-accent-hover: #0860ca;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: var(--font-family);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--color-bg-secondary);
+            border-bottom: 1px solid var(--color-border);
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .title {
+            font-size: 14px;
+            color: var(--color-text);
+            font-weight: 500;
+        }
+
+        header .controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        button {
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            color: var(--color-text);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background: var(--color-border);
+            border-color: var(--color-accent);
+        }
+
+        /* Layout */
+        .container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: calc(100vh - 57px);
+        }
+
+        /* Sidebar */
+        aside {
+            background-color: var(--color-bg-secondary);
+            border-right: 1px solid var(--color-border);
+            padding: 20px;
+            overflow-y: auto;
+            max-height: calc(100vh - 57px);
+        }
+
+        aside h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--color-text-secondary);
+            margin-bottom: 12px;
+            padding: 0 8px;
+        }
+
+        aside nav a {
+            display: block;
+            padding: 8px 12px;
+            margin-bottom: 4px;
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.2s;
+            border-left: 2px solid transparent;
+        }
+
+        aside nav a:hover,
+        aside nav a.active {
+            background-color: var(--color-border);
+            color: var(--color-accent);
+            border-left-color: var(--color-accent);
+        }
+
+        /* Main Content */
+        main {
+            padding: 40px 60px;
+            max-width: 900px;
+        }
+
+        /* Greeting Box */
+        .greeting-box {
+            background: linear-gradient(135deg, var(--color-bg-secondary), var(--color-border));
+            border: 2px solid var(--color-primary);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .greeting-box h1 {
+            color: var(--color-primary);
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .greeting-box p {
+            color: var(--color-text-secondary);
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .greeting-box .context-note {
+            color: var(--color-text);
+            font-style: italic;
+            font-size: 14px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .intro {
+            font-size: 16px;
+            color: var(--color-text-secondary);
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        h2 {
+            font-size: 24px;
+            margin: 40px 0 20px 0;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        h2 a {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        h2:hover a {
+            opacity: 1;
+        }
+
+        h3 {
+            font-size: 16px;
+            margin: 20px 0 12px 0;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--color-text);
+        }
+
+        strong {
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        /* Lists */
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Code Blocks */
+        pre {
+            background-color: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            padding: 16px;
+            overflow-x: auto;
+            margin-bottom: 16px;
+        }
+
+        code {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: var(--color-accent);
+        }
+
+        pre code {
+            color: var(--color-text);
+        }
+
+        /* Inline code */
+        p code, li code, h3 code {
+            background-color: var(--color-bg-secondary);
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: var(--color-accent);
+        }
+
+        /* Links */
+        a {
+            color: var(--color-accent);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: var(--color-accent-hover);
+            text-decoration: underline;
+        }
+
+        /* Divider */
+        hr {
+            border: none;
+            border-top: 1px solid var(--color-border);
+            margin: 32px 0;
+        }
+
+        /* Checkmarks */
+        .checkmark {
+            color: #3fb950;
+        }
+
+        /* Callout boxes */
+        .callout {
+            background-color: var(--color-bg-secondary);
+            border-left: 4px solid var(--color-accent);
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .callout strong {
+            color: var(--color-accent);
+        }
+
+        /* Antigravity Highlight */
+        .antigravity-highlight {
+            background-color: var(--color-bg-secondary);
+            border-left: 4px solid var(--color-primary);
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .antigravity-highlight strong {
+            color: var(--color-primary);
+        }
+
+        /* Why This Matters */
+        .why-matters {
+            background-color: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-left: 4px solid var(--color-primary);
+            padding: 16px;
+            margin: 24px 0;
+            border-radius: 4px;
+        }
+
+        .why-matters h4 {
+            color: var(--color-primary);
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            aside {
+                display: none;
+            }
+
+            main {
+                padding: 24px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            .greeting-box {
+                padding: 16px;
+            }
+
+            .greeting-box h1 {
+                font-size: 22px;
+            }
+        }
+
+        /* Theme toggle */
+        .theme-toggle {
+            margin-left: auto;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="title">Hermes Setup with Google Antigravity</div>
+        <div class="controls">
+            <button class="theme-toggle" id="theme-btn">🌙</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside>
+            <h3>Quick Start</h3>
+            <nav id="sidebar-nav">
+                <a href="#greeting" class="active">Welcome</a>
+                <a href="#before-you-start">Before You Start</a>
+                <a href="#step-0">Step 0: Antigravity Setup</a>
+                <a href="#step-1">Step 1: Credentials</a>
+                <a href="#step-2">Step 2: Install Hermes</a>
+                <a href="#step-3">Step 3: Configure Hermes</a>
+                <a href="#step-4">Step 4: Outlook Setup</a>
+                <a href="#step-5">Step 5: Test Hermes</a>
+                <a href="#step-6">Step 6: Shortcut</a>
+                <a href="#youre-done">You're Done!</a>
+                <a href="#troubleshooting">Troubleshooting</a>
+            </nav>
+        </aside>
+
+        <main>
+            <div class="greeting-box" id="greeting">
+                <h1>Welcome 👋</h1>
+                <p><strong>You're about to set up Hermes—your personal AI strategist.</strong></p>
+                <p>In the next 30-45 minutes, you'll have a conversational AI agent running in your Google Antigravity environment with persistent memory, calendar integration, and full autonomy support.</p>
+                <div class="context-note">
+                    🔗 <em>Hermes lives in your Antigravity environment and can use any AI provider (Anthropic, OpenRouter, etc.) you configure.</em>
+                    <br>
+                    All conversations stay local on your machine. Nothing is sent to external services except your queries to the provider you choose.
+                </div>
+            </div>
+
+            <h1>Quick Start: 30-45 Minutes to Hermes in Antigravity</h1>
+            
+            <p class="intro">This guide will get you set up with Hermes running in your Google Antigravity environment with persistent memory and optional calendar integration. Whether you're using this for research, strategy, operations, or learning—Hermes becomes your thinking partner that remembers everything you tell it.</p>
+
+            <div class="why-matters">
+                <h4>Why Antigravity + Hermes?</h4>
+                <p>Google Antigravity is your development and execution environment. Hermes is the AI agent that runs inside it. Together, they give you:</p>
+                <ul>
+                    <li><strong>Full control</strong> — Everything runs in your Antigravity environment</li>
+                    <li><strong>Portable credentials</strong> — Switch AI providers (Anthropic, OpenRouter, etc.) anytime</li>
+                    <li><strong>Persistent memory</strong> — Every conversation is saved locally, so Hermes remembers context across sessions</li>
+                    <li><strong>No vendor lock-in</strong> — Your data stays in Antigravity; you own it completely</li>
+                    <li><strong>Integrated workflows</strong> — Calendar, tools, and extensions work seamlessly</li>
+                </ul>
+            </div>
+
+            <hr>
+
+            <h2 id="before-you-start">
+                <a href="#before-you-start">🔗</a>
+                Before You Start: What is the Terminal?
+            </h2>
+
+            <p>The terminal (also called "command line") is a text-based way to talk to your computer. Instead of clicking buttons, you type commands. For Hermes, you'll mostly be typing plain English once it's running.</p>
+
+            <h3>How to open a terminal:</h3>
+            <ul>
+                <li><strong>Windows</strong>: Press the Windows key, type "PowerShell", press Enter. A black window will open.</li>
+                <li><strong>macOS</strong>: Press Cmd+Space, type "Terminal", press Enter.</li>
+                <li><strong>Linux</strong>: Ctrl+Alt+T or open your terminal application.</li>
+            </ul>
+
+            <h3>How to use the terminal:</h3>
+            <ol>
+                <li>Type (or copy-paste) the command shown in this guide</li>
+                <li>Press Enter</li>
+                <li>Wait for it to finish (cursor comes back)</li>
+                <li>Move to the next step</li>
+            </ol>
+
+            <p>If you see an error, read it. Most error messages tell you what went wrong. If you're stuck, paste the error and we'll troubleshoot.</p>
+
+            <div class="callout">
+                <strong>📌 Important:</strong> When this guide says "open the terminal," follow the steps above. Copy-paste the commands exactly as shown.
+            </div>
+
+            <hr>
+
+            <h2 id="step-0">
+                <a href="#step-0">🔗</a>
+                Step 0: Set Up Your Google Antigravity Environment (5-10 minutes)
+            </h2>
+
+            <p>Antigravity is your infrastructure layer. Hermes will run inside it. You need to have Antigravity set up and accessible before proceeding.</p>
+
+            <h3>Step 0a: Access Google Antigravity</h3>
+
+            <ol>
+                <li>Go to <strong><a href="https://www.google.com" target="_blank">your Google Antigravity console</a></strong> (URL provided by your admin or team)</li>
+                <li>Log in with your Google account</li>
+                <li>Create or access your project/workspace</li>
+                <li>Verify you have access to create environments and install tools</li>
+            </ol>
+
+            <div class="callout">
+                <strong>💡 Don't have Antigravity yet?</strong> 
+                <br>Contact your team administrator or Google Cloud representative to set up an Antigravity environment. You'll need project access before continuing.
+            </div>
+
+            <h3>Step 0b: Verify Antigravity Terminal Access</h3>
+
+            <ol>
+                <li>In your Antigravity console, open a terminal session</li>
+                <li>Run a simple command to verify it works:
+                    <pre><code>echo "Antigravity is ready"</code></pre>
+                </li>
+                <li>You should see: <code>Antigravity is ready</code></li>
+            </ol>
+
+            <p>Good—you have terminal access in Antigravity. ✓</p>
+
+            <div class="antigravity-highlight">
+                <strong>🔗 Remember:</strong> From this point forward, all Hermes installation and setup happens in your Antigravity terminal, not your local machine. This ensures Hermes runs in your Antigravity environment.
+            </div>
+
+            <hr>
+
+            <h2 id="step-1">
+                <a href="#step-1">🔗</a>
+                Step 1: Get Your AI Provider Credentials (3-5 minutes)
+            </h2>
+
+            <p>Hermes needs an AI provider to power its intelligence. You can use Anthropic, OpenRouter, or any provider Hermes supports. Pick one:</p>
+
+            <h3>Option A: Anthropic (Claude)</h3>
+
+            <ol>
+                <li>Go to <strong><a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></strong></li>
+                <li>Sign up or log in</li>
+                <li>Click "API Keys" in the left sidebar</li>
+                <li>Create a new key (copy the full string: <code>sk-ant-...</code>)</li>
+                <li>Save it somewhere safe—you'll use it in Step 3</li>
+            </ol>
+
+            <h3>Option B: OpenRouter (100+ Models)</h3>
+
+            <ol>
+                <li>Go to <strong><a href="https://openrouter.ai/keys" target="_blank">openrouter.ai/keys</a></strong></li>
+                <li>Sign up or log in</li>
+                <li>Create a key (copy the full string: <code>sk-or-...</code>)</li>
+                <li>Save it somewhere safe</li>
+            </ol>
+
+            <h3>Option C: Other Providers</h3>
+
+            <p>Hermes supports many providers (Google, xAI, Mistral, etc.). Use whichever you prefer. Get the API key and save it.</p>
+
+            <div class="callout">
+                <strong>💰 Budget Tip:</strong> Most providers charge per token. Budget $5-20/month for regular personal use. Check your provider's pricing before using heavy models.
+            </div>
+
+            <hr>
+
+            <h2 id="step-2">
+                <a href="#step-2">🔗</a>
+                Step 2: Install Hermes in Antigravity (5-10 minutes)
+            </h2>
+
+            <p>Now you'll install Hermes in your Antigravity environment. All of this runs in the Antigravity terminal you opened in Step 0.</p>
+
+            <h3>Step 2a: Check Python</h3>
+
+            <p>In your <strong>Antigravity terminal</strong>, run:</p>
+
+            <pre><code>python3 --version</code></pre>
+
+            <p>You should see <code>Python 3.9</code> or higher. If not, ask your Antigravity admin to install Python 3.11+.</p>
+
+            <h3>Step 2b: Install Hermes</h3>
+
+            <p>In your <strong>Antigravity terminal</strong>, run:</p>
+
+            <pre><code>pip install hermes-ai</code></pre>
+
+            <p>Wait for it to finish (you'll see text scroll by). When the cursor returns, verify it worked:</p>
+
+            <pre><code>hermes --version</code></pre>
+
+            <p>You should see a version number (like <code>hermes 1.5.2</code>). ✓</p>
+
+            <hr>
+
+            <h2 id="step-3">
+                <a href="#step-3">🔗</a>
+                Step 3: Configure Hermes with Your Provider Key (3 minutes)
+            </h2>
+
+            <p>Now you'll tell Hermes which AI provider to use and how to connect to it.</p>
+
+            <h3>For Anthropic Users:</h3>
+
+            <p>In your <strong>Antigravity terminal</strong>, run:</p>
+
+            <pre><code>hermes config set provider anthropic</code></pre>
+
+            <p>Then add your key:</p>
+
+            <pre><code>hermes config set anthropic_api_key sk-ant-YOUR_KEY_HERE</code></pre>
+
+            <p>Replace <code>sk-ant-YOUR_KEY_HERE</code> with your actual key from Step 1.</p>
+
+            <h3>For OpenRouter Users:</h3>
+
+            <p>In your <strong>Antigravity terminal</strong>, run:</p>
+
+            <pre><code>hermes config set provider openrouter</code></pre>
+
+            <p>Then add your key:</p>
+
+            <pre><code>hermes config set openrouter_api_key sk-or-YOUR_KEY_HERE</code></pre>
+
+            <p>Replace <code>sk-or-YOUR_KEY_HERE</code> with your actual key from Step 1.</p>
+
+            <h3>For Other Providers:</h3>
+
+            <p>Refer to the provider's documentation and set your credentials in Hermes' config. The pattern is:</p>
+
+            <pre><code>hermes config set provider &lt;provider_name&gt;
+hermes config set &lt;provider_name&gt;_api_key &lt;your_key&gt;</code></pre>
+
+            <p>Hermes now knows how to reach your AI provider. ✓</p>
+
+            <hr>
+
+            <h2 id="step-4">
+                <a href="#step-4">🔗</a>
+                Step 4 (Optional): Set Up Calendar Integration (5 minutes)
+            </h2>
+
+            <p>If you use Outlook, Google Calendar, or another calendar system, you can let Hermes see your schedule so it understands your availability and can suggest realistic timelines.</p>
+
+            <h3>Step 4a: Get Your Calendar Data</h3>
+
+            <ol>
+                <li>Open your calendar (Outlook, Google Calendar, Apple Calendar, etc.)</li>
+                <li>Look for "Export" or "iCal" / "Calendar Link" option</li>
+                <li>Right-click and copy the calendar link (should look like <code>https://...</code> or <code>webcal://...</code>)</li>
+                <li>Save it somewhere safe</li>
+            </ol>
+
+            <h3>Step 4b: Tell Hermes About Your Calendar</h3>
+
+            <p>In your <strong>Antigravity terminal</strong>, run:</p>
+
+            <pre><code>hermes config set calendar_ical_url YOUR_LINK_HERE</code></pre>
+
+            <p>Replace <code>YOUR_LINK_HERE</code> with the link you copied in Step 4a.</p>
+
+            <p>Hermes now has access to your calendar. ✓</p>
+
+            <div class="callout">
+                <strong>💡 Calendar not available?</strong> That's fine—Hermes works great without it. Skip this step and come back to it later if you want to enable it.
+            </div>
+
+            <hr>
+
+            <h2 id="step-5">
+                <a href="#step-5">🔗</a>
+                Step 5: Start Hermes and Test It (3 minutes)
+            </h2>
+
+            <p>Now let's fire up Hermes and make sure everything works.</p>
+
+            <ol>
+                <li>In your <strong>Antigravity terminal</strong>, type:
+                    <pre><code>hermes</code></pre>
+                </li>
+                <li>Press Enter and wait a moment. You'll see a welcome banner and a prompt (<code>></code>)</li>
+                <li>Ask a simple question:
+                    <pre><code>What can you do?</code></pre>
+                </li>
+                <li>Press Enter. Hermes will explain its capabilities</li>
+            </ol>
+
+            <p>Great! Hermes is running. Now teach it about your context. Try:</p>
+
+            <pre><code>I'm using you in a Google Antigravity environment. 
+I'd like you to help me with [your purpose: research, strategy, coding, etc.].
+Remember everything I tell you about my work and goals.</code></pre>
+
+            <p>Press Enter. Hermes will acknowledge and remember this for all future conversations.</p>
+
+            <div class="callout">
+                <strong>✓ How to quit Hermes:</strong>
+                <br>Type <code>exit</code> and press Enter (or press Ctrl+D)
+                <br>You'll be back to the Antigravity terminal prompt
+            </div>
+
+            <hr>
+
+            <h2 id="step-6">
+                <a href="#step-6">🔗</a>
+                Step 6 (Optional): Create an Easy Launcher (2 minutes)
+            </h2>
+
+            <p>Instead of typing <code>hermes</code> every time, you can create a script that launches it in one click.</p>
+
+            <p>In your <strong>Antigravity environment</strong>, create a file called <code>hermes-launcher.sh</code>:</p>
+
+            <pre><code>#!/bin/bash
+hermes</code></pre>
+
+            <p>Then make it executable:</p>
+
+            <pre><code>chmod +x hermes-launcher.sh</code></pre>
+
+            <p>Now you can run Hermes anytime by typing:</p>
+
+            <pre><code>./hermes-launcher.sh</code></pre>
+
+            <hr>
+
+            <h2 id="youre-done">
+                <a href="#youre-done">🔗</a>
+                You're Done!
+            </h2>
+
+            <p>You now have:</p>
+
+            <ul>
+                <li><span class="checkmark">✓</span> Hermes running in your Google Antigravity environment</li>
+                <li><span class="checkmark">✓</span> An AI provider connected (Anthropic, OpenRouter, or your choice)</li>
+                <li><span class="checkmark">✓</span> Calendar integration (optional but recommended)</li>
+                <li><span class="checkmark">✓</span> Persistent local memory (everything you tell it, it remembers)</li>
+                <li><span class="checkmark">✓</span> Full autonomy—Hermes can execute tasks, not just chat</li>
+            </ul>
+
+            <h3>What to do next:</h3>
+
+            <ol>
+                <li><strong>Teach Hermes about your goals</strong> — "I'm working on X. Help me think through Y."</li>
+                <li><strong>Ask strategic questions</strong> — The more specific, the better the responses</li>
+                <li><strong>Use your calendar</strong> — Hermes can check your availability and suggest realistic timelines</li>
+                <li><strong>Leverage memory</strong> — In your next conversation, Hermes will recall past discussions</li>
+                <li><strong>Explore autonomy</strong> — Use Hermes to research, write, code, analyze—it's not just for chat</li>
+            </ol>
+
+            <h3>Pro Tips:</h3>
+
+            <ul>
+                <li><strong>Be specific</strong> — Instead of "Help me with X," try "I'm trying to achieve X. Here's my context: Y. What should I focus on?"</li>
+                <li><strong>Provide context</strong> — Goals, constraints, timeline, team size, budget—everything helps</li>
+                <li><strong>Ask follow-ups</strong> — "Why?" "Show me an example" "Draft that" "How would you measure success?"</li>
+                <li><strong>Save outputs</strong> — Copy important responses to Google Docs, GitHub, or your notes</li>
+                <li><strong>Switch providers anytime</strong> — Try Anthropic, OpenRouter, or another provider—just update your config</li>
+            </ul>
+
+            <div class="antigravity-highlight">
+                <strong>🔗 You're in full control:</strong>
+                <br><br>
+                Hermes runs in your Antigravity environment. Your data stays local (or where you choose to store it). You can switch AI providers anytime. Nothing is locked in. That's the power of Antigravity + Hermes.
+            </div>
+
+            <hr>
+
+            <h2 id="troubleshooting">
+                <a href="#troubleshooting">🔗</a>
+                Troubleshooting
+            </h2>
+
+            <h3>\"Command not found: hermes\"</h3>
+            <ul>
+                <li>Make sure you installed Python 3.9+ and ran <code>pip install hermes-ai</code></li>
+                <li>Try: <code>python3 -m pip install hermes-ai</code> (sometimes this works better)</li>
+                <li>Restart the terminal and try again</li>
+            </ul>
+
+            <h3>\"Hermes won't start / API key error\"</h3>
+            <ul>
+                <li>Verify your API key is correct (copy it again from your provider's console)</li>
+                <li>Make sure you set the right provider: <code>hermes config set provider anthropic</code> (or openrouter, etc.)</li>
+                <li>Try restarting the terminal</li>
+            </ul>
+
+            <h3>\"Calendar isn't working\"</h3>
+            <ul>
+                <li>Make sure you completed Step 4b with the correct iCal link</li>
+                <li>Try: <code>hermes config set calendar_ical_url YOUR_LINK</code> again</li>
+                <li>Calendar is optional—Hermes works fine without it</li>
+            </ul>
+
+            <h3>\"Hermes doesn't remember what I said last session\"</h3>
+            <ul>
+                <li>It does! Memory is stored locally in your Antigravity environment</li>
+                <li>Try asking: \"Do you remember what I said about [topic]?\"</li>
+                <li>Persistent memory is one of Hermes' superpowers—leverage it</li>
+            </ul>
+
+            <h3>\"I want to switch AI providers\"</h3>
+            <ul>
+                <li>No problem! Update your config:
+                    <pre><code>hermes config set provider &lt;new_provider&gt;
+hermes config set &lt;new_provider&gt;_api_key &lt;your_key&gt;</code></pre>
+                </li>
+                <li>Next time you run Hermes, it will use the new provider</li>
+                <li>Your memory and settings stay the same</li>
+            </ul>
+
+            <h3>\"I'm running out of credits\"</h3>
+            <ul>
+                <li>Log into your AI provider's console and check your balance</li>
+                <li>Add credits or switch to a cheaper model</li>
+                <li>Budget $5-20/month for regular use (varies by provider and usage)</li>
+            </ul>
+
+            <h3>Still stuck?</h3>
+            <ul>
+                <li>Share the exact error message you're seeing</li>
+                <li>We can troubleshoot together</li>
+            </ul>
+
+            <hr>
+
+            <h2>What's Happening Under the Hood (Optional Reading)</h2>
+
+            <p>You don't need to understand this to use Hermes, but if you're curious:</p>
+
+            <ul>
+                <li><strong>Google Antigravity</strong> is your environment—it provides compute, storage, and networking</li>
+                <li><strong>Hermes</strong> is the AI agent running inside Antigravity. It maintains context, memory, and autonomy</li>
+                <li><strong>Your AI provider</strong> (Anthropic, OpenRouter, etc.) is the "brain"—Hermes calls it to generate responses</li>
+                <li><strong>Persistent memory</strong> is stored locally in Antigravity (you control where)</li>
+                <li><strong>Calendar integration</strong> lets Hermes understand your schedule without sending your data anywhere</li>
+            </ul>
+
+            <p>You own everything. Your data stays in Antigravity. You can export it, move it, or delete it anytime.</p>
+
+            <hr>
+
+            <div class="antigravity-highlight">
+                <strong>🚀 Ready to start strategizing?</strong>
+                <br><br>
+                Open your Antigravity terminal, type <code>hermes</code>, and start thinking out loud.
+                <br><br>
+                Hermes will remember everything. Your thinking partner is ready.
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Theme toggle
+        const themeBtn = document.getElementById('theme-btn');
+        const html = document.documentElement;
+
+        function setTheme(theme) {
+            html.setAttribute('data-theme', theme);
+            localStorage.setItem('hermes-theme', theme);
+            themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+        }
+
+        const savedTheme = localStorage.getItem('hermes-theme') || 'dark';
+        setTheme(savedTheme);
+
+        themeBtn.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        });
+
+        // Sidebar navigation
+        const navLinks = document.querySelectorAll('#sidebar-nav a');
+        const sections = document.querySelectorAll('main h2, .greeting-box');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scroll
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
